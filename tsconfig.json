@@ -1,11 +1,12 @@
 {
   "compilerOptions": {
     "target": "ES2022",
+    "allowJs": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "allowImportingTsExtensions": true,
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
@@ -14,9 +15,13 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "emitDeclarationOnly": true,
-    "types": ["node"]
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@modelcontextprotocol/sdk": ["node_modules/@modelcontextprotocol/sdk/dist/server"],
+      "@tools/*": ["tools/*"]
+    }
   },
-  "include": ["./index.ts", "test/**/*.ts", "tools/tool_interfaces.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["index.ts", "prompts/**/*.ts", "tools/**/*.ts", "agents/**/*.ts", "src/**/*.ts", "src/mcp/*.mjs", "knowledge/**/*.ts", "startup-initialization.ts", "test/**/*.ts"],
+  "exclude": ["node_modules", "dist", "tools/clean_server.ts"]
 }

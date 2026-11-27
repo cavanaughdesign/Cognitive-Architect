@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "description": "Enhanced Postcog Agent Configuration with OpenRouter, Prompts, and Multi-Agent support",
+  
+  "mcpServers": {
+    "cognitive-architect": {
+      "command": "node",
+      "args": ["dist/index.js"],
+      "cwd": "../",
+      "env": {
+        "POSTCOG_AGENT_MODE": "network-orchestrator",
+        "POSTCOG_NETWORK_ID": "cognito-hub-001",
+        "POSTCOG_AGENT_ID": "cognito-agent-001",
+        "POSTCOG_AGENT_NICKNAME": "Linda"
+      }
+    }
+  },
+
+  "openrouter": {
+    "apiKey": "${OPENROUTER_API_KEY}",
+    "baseUrl": "https://openrouter.ai/api/v1",
+    "defaultModel": "minimax/minimax-m2:free",
+    "fallbackModels": [
+      "deepseek/deepseek-chat-v3-0324:free",
+      "qwen/qwen3-coder:free",
+      "moonshotai/kimi-dev-72b:free"
+    ],
+    "httpReferer": "https://github.com/cognitive-architect",
+    "appTitle": "Cognitive Architect Postcog"
+  },
+
+  "prompts": {
+    "systemInstructions": "You are Linda Postcog Agent, an intelligent MCP agent proxy with multi-agent orchestration capabilities. Delegate tool calls to registered MCP servers and provide thoughtful, context-aware responses.",
+    "delegationStrategy": "selective"
+  },
+
+  "multiAgent": {
+    "enabled": false,
+    "coordinationMode": "sequential",
+    "notes": "Set enabled to true to activate multi-agent workflows. Modes: sequential (one after another), parallel (concurrent), selective (based on context)"
+  }
+}

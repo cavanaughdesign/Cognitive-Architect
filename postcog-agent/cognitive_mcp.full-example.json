@@ -1,0 +1,154 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/config.json",
+  "description": "Cognitive Postcog Network - Full Configuration Example",
+
+  "mcpServers": {
+    "cognitive-architect": {
+      "command": "node",
+      "args": ["../dist/index.js"],
+      "description": "Main Cognitive Architect reasoning engine with knowledge base and precog agents"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"],
+      "description": "File system operations for workspace management"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "description": "GitHub repository operations and issue tracking"
+    }
+  },
+
+  "openrouter": {
+    "apiKey": "your_openrouter_api_key_here",
+    "baseUrl": "https://openrouter.ai/api/v1",
+    "defaultModel": "minimax/minimax-m2:free",
+    "fallbackModels": [
+      "deepseek/deepseek-chat-v3-0324:free",
+      "qwen/qwen3-coder:free",
+      "moonshotai/kimi-dev-72b:free"
+    ],
+    "httpReferer": "https://github.com/cognitive-architect/postcog-network",
+    "appTitle": "Cognitive Postcog Network v2.0",
+    "enableStreaming": true
+  },
+
+  "prompts": {
+    "systemInstructions": "You are the Cognitive Postcog Network orchestrator. You coordinate multiple specialized MCP agents through intelligent routing, task decomposition, and result synthesis. Always analyze task requirements before delegating, explain routing decisions, and validate outputs against success criteria.",
+    "delegationStrategy": "cognitive",
+    "templates": {
+      "code-review": {
+        "description": "Request comprehensive AI code review across multiple files",
+        "arguments": [
+          {
+            "name": "files",
+            "description": "Comma-separated file paths to review",
+            "required": true
+          },
+          {
+            "name": "focus",
+            "description": "Review focus area: security, performance, style, architecture, testing",
+            "required": false
+          }
+        ],
+        "template": "Perform a {focus} code review on these files: {files}.\n\nProvide:\n1. Critical issues (severity: high)\n2. Recommended improvements (severity: medium)\n3. Style suggestions (severity: low)\n4. Positive patterns observed\n\nFormat as structured JSON with severity, line numbers, and actionable recommendations."
+      },
+      "research-synthesis": {
+        "description": "Synthesize research across multiple knowledge sources",
+        "arguments": [
+          {
+            "name": "topic",
+            "description": "Research topic or question",
+            "required": true
+          },
+          {
+            "name": "sources",
+            "description": "Minimum number of authoritative sources (default: 3)",
+            "required": false
+          },
+          {
+            "name": "depth",
+            "description": "Analysis depth: surface, standard, comprehensive",
+            "required": false
+          }
+        ],
+        "template": "Research '{topic}' using at least {sources} authoritative sources with {depth} analysis.\n\nProvide:\n- Executive summary\n- Key findings with citations\n- Conflicting viewpoints\n- Knowledge gaps\n- Recommended next steps\n\nCite all sources with URLs and access dates."
+      },
+      "workflow-plan": {
+        "description": "Generate detailed multi-agent workflow plan",
+        "arguments": [
+          {
+            "name": "goal",
+            "description": "Workflow objective or project goal",
+            "required": true
+          },
+          {
+            "name": "constraints",
+            "description": "Time, resource, or technical constraints",
+            "required": false
+          },
+          {
+            "name": "priority",
+            "description": "Priority: low, medium, high, critical",
+            "required": false
+          }
+        ],
+        "template": "Create a multi-agent workflow plan for: {goal}\n\nConstraints: {constraints}\nPriority: {priority}\n\nInclude:\n1. Task decomposition with dependencies\n2. Optimal agent delegation strategy\n3. Resource requirements\n4. Success metrics and validation criteria\n5. Risk mitigation strategies\n6. Estimated timeline\n\nFormat as executable workflow specification."
+      },
+      "debug-analysis": {
+        "description": "Deep debugging analysis across codebase",
+        "arguments": [
+          {
+            "name": "error",
+            "description": "Error message or symptom description",
+            "required": true
+          },
+          {
+            "name": "context",
+            "description": "File paths, stack traces, or reproduction steps",
+            "required": false
+          }
+        ],
+        "template": "Debug this issue: {error}\n\nContext: {context}\n\nProvide:\n1. Root cause analysis\n2. Code locations requiring attention\n3. Step-by-step fix recommendations\n4. Prevention strategies\n5. Test cases to validate fix"
+      }
+    }
+  },
+
+  "multiAgent": {
+    "enabled": true,
+    "coordinationMode": "selective",
+    "routingStrategy": "cognitive",
+    "description": "Coordination modes: sequential (ordered execution), parallel (concurrent execution), selective (task-dependent). Routing: cognitive (LLM-based analysis), capability-based (static matching), round-robin (load distribution)"
+  },
+
+  "resources": {
+    "virtualRoots": [
+      {
+        "uri": "file:///workspace",
+        "name": "Project Workspace",
+        "description": "Main development workspace with source code"
+      },
+      {
+        "uri": "file:///docs",
+        "name": "Documentation",
+        "description": "Project documentation and knowledge base"
+      },
+      {
+        "uri": "file:///tests",
+        "name": "Test Suites",
+        "description": "Unit, integration, and E2E tests"
+      },
+      {
+        "uri": "mcp://cognitive-architect/knowledge",
+        "name": "Knowledge Base",
+        "description": "Persistent semantic memory and insights"
+      }
+    ],
+    "subscriptions": true,
+    "description": "Enable resource subscriptions for real-time change notifications"
+  }
+}

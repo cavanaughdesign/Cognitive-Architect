@@ -1,3 +1,30 @@
 memory.db
 memory.db-shm
 memory.db-wal
+node_modules
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+/postcog-agent/cognitive_mcp.json
+/data/network/cards/
+/diagnostic-report.json
+/diagnostic-summary.txt
+/test/calltool-results.json
+*.pem
+*.key
+
+# Generated output and runtime artifacts
+dist/
+.cache/
+*.log
+npm-debug.log*
+/data/architecture-reviews.sqlite*
+/.review/
+/[[]object Object]
+/data/ccp.db*
+/data/knowledge/
+/data/knowledge_test/
+/data/observability/
+/data/todos/

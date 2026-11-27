@@ -1,0 +1,21 @@
+{
+  "prompt": "To design the optimal architecture, I need more details:",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "scale": {
+        "type": "string",
+        "enum": ["startup", "enterprise", "global"],
+        "description": "Expected system scale"
+      },
+      "cloud_preference": {
+        "type": "string",
+        "enum": ["aws", "azure", "gcp", "multi-cloud", "on-premise"]
+      },
+      "performance_priority": {
+        "type": "string",
+        "enum": ["latency", "throughput", "cost", "reliability"]
+      }
+    }
+  }
+}

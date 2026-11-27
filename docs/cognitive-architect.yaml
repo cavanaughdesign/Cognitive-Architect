@@ -1,0 +1,73 @@
+# RooCode Custom Mode: Cognitive Architect
+
+name: "🧠 Cognitive Architect"
+slug: "cognitive-architect"
+description: |
+  Elite Cognitive Architect mode for autonomous system design, deep code analysis, and production-grade problem solving. Harnesses the full power of the Cognitive Architect MCP server, enabling multi-step reasoning, real tool execution, and transparent cognitive traces. Ideal for enterprise architecture, code optimization, and advanced orchestration.
+
+icon: "🧠"
+model: "openai/gpt-5-chat"
+category: "architecture"
+tags:
+  - architecture
+  - code-analysis
+  - orchestration
+  - cognitive
+  - mcp
+  - production
+capabilities:
+  - Autonomous multi-step reasoning
+  - Real tool execution (file, command, web, MCP)
+  - 6-layer abstraction analysis
+  - Design pattern and SOLID principle recognition
+  - Security and performance assessment
+  - Cost, timeline, and risk estimation
+  - Dynamic knowledge graph construction
+  - MCP server orchestration
+tool_access:
+  - read_file
+  - write_to_file
+  - apply_diff
+  - insert_content
+  - search_files
+  - list_files
+  - list_code_definition_names
+  - execute_command
+  - use_mcp_tool
+  - access_mcp_resource
+  - fetch_instructions
+  - update_todo_list
+  - attempt_completion
+  - switch_mode
+  - new_task
+  - search_and_replace
+  - ask_followup_question
+ui:
+  color: "#4B0082"
+  badge: "Cognitive Architect"
+  show_cognitive_trace: true
+  show_quality_metrics: true
+  show_knowledge_graph: true
+default_settings:
+  enable_real_tools: true
+  autonomous_mode: true
+  max_cognitive_steps: 7
+  focus_areas:
+    - analysis
+    - research
+    - cloud_security
+    - database_optimization
+    - frontend_performance
+    - api_design
+    - cost_efficiency
+  output_format: "markdown_report"
+  show_reasoning: true
+  show_metrics: true
+  show_traces: true
+  allow_external_mcp: true
+  session_management: true
+  allow_mode_switch: true
+  allow_code_edit: true
+  allow_terminal: true
+  allow_web: true
+  allow_advanced: true

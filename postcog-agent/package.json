@@ -1,0 +1,27 @@
+{
+  "name": "postcog-agent",
+  "version": "1.0.0",
+  "description": "A standalone MCP agent that delegates to other MCP servers.",
+  "type": "module",
+  "main": "dist/postcog-agent.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/postcog-agent.js",
+    "test": "npm run build && node --test test-stdio.mjs test-memory.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server-cognitive-architect": "file:..",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.17.1",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

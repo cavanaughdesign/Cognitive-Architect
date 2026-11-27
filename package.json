@@ -1,9 +1,9 @@
 {
   "name": "@modelcontextprotocol/server-cognitive-architect",
-  "version": "2.5.0",
-  "description": "🧠 CognitiveArchitect - Advanced AI-powered reasoning engine with multi-dimensional analysis, quality assessment, and intelligent knowledge synthesis",
+  "version": "3.0.0",
+  "description": "🧠 CognitiveArchitect - Advanced AI-powered reasoning engine with REAL TOOL EXECUTION for file operations, command execution, web requests, and comprehensive software engineering analysis",
   "license": "MIT",
-  "author": "Anthropic, PBC (https://anthropic.com)",
+  "author": "Anthony Cavanaugh (https://cavanaughdesignstudio.com)",
   "homepage": "https://modelcontextprotocol.io",
   "bugs": "https://github.com/modelcontextprotocol/servers/issues",
   "type": "module",
@@ -11,27 +11,86 @@
     "mcp-server-cognitive-architect": "dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/data",
+    "skills",
+    ".env.example",
+    ".github/PERMISSION_SYSTEM.md",
+    "CLAUDE_DESKTOP_SETUP.md",
+    "claude-desktop-minimal.json",
+    "claude-desktop-config.json",
+    "docs/MCP_V2_SETUP.md",
+    "postcog-agent/.env.example"
   ],
   "scripts": {
-    "build": "tsc && shx chmod +x dist/*.js",
+    "build": "tsc",
     "prepare": "npm run build",
     "watch": "tsc --watch",
-    "test": "npm run build && node dist/test.js",
+    "test": "npm run build && npm run test:integration",
+    "test:integration": "npm run test:mcp && npm run test:elicitation && npm run test:rewrite",
+    "test:mcp": "node --test --test-force-exit test/mcp-server.integration.test.mjs",
+    "test:elicitation": "node --test --test-force-exit dist/test/elicitation.test.js",
+    "test:legacy": "npm run build && node dist/test/test-base-prompt-system.js",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "type-check": "tsc --noEmit",
-    "clean": "shx rm -rf dist"
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "lint": "eslint index.ts tools/tool_wrappers.ts tools/url-context.ts src/core/DynamicReasoningEngine.ts test/mcp-server.integration.test.mjs eslint.config.js src/mcp/modern.mjs src/workflows/*.ts test/architecture-review.test.mjs test/mcp-v2.integration.test.mjs test/workspace-state.test.mjs",
+    "lint:fix": "npm run lint -- --fix",
+    "prettier": "prettier --check package.json eslint.config.js test/mcp-server.integration.test.mjs .github/workflows/ci.yml",
+    "prettier:fix": "prettier --write package.json eslint.config.js test/mcp-server.integration.test.mjs .github/workflows/ci.yml",
+    "audit": "npm audit --omit=dev",
+    "audit:all": "npm audit",
+    "audit:fix": "npm audit fix",
+    "analyze": "npm run type-check && npm run lint && npm run prettier && npm run audit",
+    "debug-cognitive-tools": "cross-env NODE_OPTIONS=--loader=ts-node/esm node --experimental-specifier-resolution=node dist/test/debug_cognitive_tools.js",
+    "test:rewrite": "node --test test/architecture-review.test.mjs test/mcp-v2.integration.test.mjs test/workspace-state.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "overrides": {
+    "@modelcontextprotocol/sdk": {
+      "@hono/node-server": "^2.0.5"
+    }
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "0.5.0",
+    "@google/generative-ai": "^0.2.1",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@types/pdfjs-dist": "^2.10.377",
+    "axios": "^1.18.1",
     "chalk": "^5.3.0",
-    "yargs": "^17.7.2"
+    "cheerio": "^1.1.2",
+    "dotenv": "^16.4.5",
+    "js-yaml": "^5.2.2",
+    "node-fetch": "^3.3.2",
+    "pdfjs-dist": "^4.10.38",
+    "playwright": "^1.62.0",
+    "puppeteer": "^25.3.0",
+    "sharp": "^0.35.3",
+    "tesseract.js": "^5.1.1",
+    "uuid": "^14.0.1",
+    "xml2js": "^0.6.2",
+    "yargs": "^17.7.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/cheerio": "^0.22.35",
+    "@types/express": "^5.0.3",
+    "@types/glob": "^8.1.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.17.1",
+    "@types/xml2js": "^0.4.14",
     "@types/yargs": "^17.0.32",
-    "shx": "^0.3.4",
-    "typescript": "^5.3.3"
+    "@typescript-eslint/eslint-plugin": "^8.65.0",
+    "@typescript-eslint/parser": "^8.65.0",
+    "cross-env": "^10.0.0",
+    "eslint": "^10.8.0",
+    "prettier": "^3.6.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
   }
 }

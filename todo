@@ -1,0 +1,58 @@
+Source: https://deepwiki.com/modelcontextprotocol/docs/2.2-resources
+
+
+1. Expose Rich, Addressable Resources
+Make code files, directories, knowledge graphs, session logs, and even AI-generated artifacts available as addressable resources (e.g., repo://, session://, precog://).
+Allow clients to fetch, list, and query these resources using standard MCP resource URIs.
+2. Resource Listing and Discovery
+Implement endpoints for clients to list available resources (e.g., all files in a workspace, all sessions, all precog reports).
+Support resource metadata (type, size, last modified, etc.) for better client-side navigation.
+3. Resource Read/Write/Update
+Allow clients to read, write, and update resources (with proper permissions).
+Enable AI tools to create new resources (e.g., a new design doc, a refactored file, a session summary).
+4. Resource Subscriptions and Notifications
+Let clients subscribe to resource changes (e.g., file edits, new session events, updated precog predictions).
+Notify clients in real time when resources change.
+5. Resource Types and Extensibility
+Support custom resource types (e.g., precog://, cognitive://, analysis://) for advanced features.
+Document and version your resource schemas for interoperability.
+6. Resource-Based Workflows
+Enable workflows where tools and users interact with resources directly (e.g., “run analysis on resource X”, “summarize resource Y”).
+Allow chaining: output of one tool as a resource can be input to another.
+Example Enhancements for Cognitive Architect:
+
+Expose all session logs, knowledge graphs, and precog reports as resources (e.g., session://current, precog://latest).
+Let users and tools fetch, diff, or summarize any resource via a standard URI.
+Allow AI agents to create new resources (e.g., a new architectural diagram or report) that are immediately accessible to clients.
+Support resource subscriptions so IDE clients can update UI in real time as new insights or reports are generated.
+
+
+Source: https://deepwiki.com/modelcontextprotocol/docs/6.2-prompts
+
+Based on the MCP Prompts documentation, here are several enhancements you can add to your server:
+
+1. User-Controllable Prompt Templates
+Expose reusable prompt templates that users can select for specific tasks (e.g., code review, refactoring, architectural analysis).
+Prompts can be surfaced as slash commands, quick actions, or UI elements in IDE clients.
+2. Dynamic Arguments and Context
+Prompts can accept dynamic arguments (e.g., file path, code snippet, analysis type).
+Embed resource context: Prompts can automatically include relevant workspace or code context.
+3. Multi-Step and Chained Workflows
+Prompts can chain multiple interactions (e.g., ask for clarification, then run analysis, then summarize results).
+Support for multi-step guided workflows (e.g., step-by-step code migration or bug triage).
+4. Prompt Discovery and Usage Endpoints
+Implement the MCP endpoints:
+prompts/list: Let clients discover available prompts.
+prompts/get: Let clients request a prompt with arguments, returning a message sequence for the LLM.
+5. Prompt Updates and Notifications
+Support the prompts.listChanged capability and notifications/prompts/list_changed to notify clients when prompt definitions change.
+6. UI Integration
+Prompts can be surfaced in the client as:
+Slash commands
+Command palette entries
+Context menu items
+Interactive forms
+7. Security and Best Practices
+Validate and sanitize all prompt arguments.
+Implement access controls and rate limiting for prompt usage.
+Document and version prompt definitions.
